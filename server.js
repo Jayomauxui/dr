@@ -113,7 +113,8 @@ async function captureLead({ senderId, text, mid }) {
   if (isNew) {
     const data = await ghl('/contacts/', {
       locationId: GHL_LOCATION_ID,
-      name: `Instagram ${senderId}`,
+      firstName: 'Instagram',
+      lastName: String(senderId),
       source: 'Instagram DM',
       tags: ['instagram-dm', `ig-${senderId}`],
     });

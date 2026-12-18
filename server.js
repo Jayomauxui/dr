@@ -8,7 +8,7 @@ import fetch from 'node-fetch';
 function loadLocalEnv() {
   const envPath = path.join(path.dirname(fileURLToPath(import.meta.url)), '.env');
   if (!fs.existsSync(envPath)) return;
-  for (const rawLine of fs.readFileSync(envPath, 'utf8').split(/\r?\n/)) {
+  for (const rawLine of fs.readFileSync(envPath, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/)) {
     const line = rawLine.trim();
     if (!line || line.startsWith('#')) continue;
     const eq = line.indexOf('=');

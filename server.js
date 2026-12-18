@@ -111,7 +111,7 @@ async function captureLead({ senderId, text, mid }) {
   const isNew = !contactId;
 
   if (isNew) {
-    const data = await ghl('/contacts/upsert', {
+    const data = await ghl('/contacts/', {
       locationId: GHL_LOCATION_ID,
       name: `Instagram ${senderId}`,
       source: 'Instagram DM',
@@ -120,7 +120,7 @@ async function captureLead({ senderId, text, mid }) {
     contactId = data?.contact?.id;
     if (!contactId) throw new Error('GHL upsert returned no contact id');
     contactIdBySender.set(senderId, contactId);
-    console.log(`Upserted GHL contact ${contactId} for IG sender ${senderId} (new=${data.new})`);
+    console.log(`Created GHL contact ${contactId} for IG sender ${senderId}`);
   }
 
   if (text) {

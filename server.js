@@ -30,10 +30,13 @@ const {
   PORT = 8080,
   META_VERIFY_TOKEN,
   META_APP_SECRET,
+  HIGHLEVEL_API_TOKEN,
   GHL_PRIVATE_INTEGRATION_TOKEN,
   GHL_LOCATION_ID,
   GHL_QUALIFIER_WORKFLOW_ID,
 } = process.env;
+
+const GHL_TOKEN = HIGHLEVEL_API_TOKEN || GHL_PRIVATE_INTEGRATION_TOKEN;
 
 const GHL_BASE_URL = 'https://services.leadconnectorhq.com';
 const GHL_API_VERSION = '2021-07-28';
@@ -80,7 +83,7 @@ async function ghl(path, body) {
   const res = await fetch(`${GHL_BASE_URL}${path}`, {
     method: 'POST',
     headers: {
-      Authorization: `Bearer ${GHL_PRIVATE_INTEGRATION_TOKEN}`,
+      Authorization: `Bearer ${GHL_TOKEN}`,
       Version: GHL_API_VERSION,
       'Content-Type': 'application/json',
       Accept: 'application/json',
@@ -200,9 +203,9 @@ app.listen(PORT, '0.0.0.0', () => {
   for (const name of [
     'META_VERIFY_TOKEN',
     'META_APP_SECRET',
-    'GHL_PRIVATE_INTEGRATION_TOKEN',
     'GHL_LOCATION_ID',
   ]) {
     if (!process.env[name]) console.warn(`Warning: ${name} is not set`);
   }
+  if (!GHL_TOKEN) console.warn('Warning: HIGHLEVEL_API_TOKEN (or GHL_PRIVATE_INTEGRATION_TOKEN) is not set');
 });

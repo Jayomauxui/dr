@@ -2,7 +2,17 @@
   "name": "dr-d",
   "version": "1.0.0",
   "private": true,
+  "description": "Instagram DM lead-capture webhook: Meta webhook -> GoHighLevel contact upsert",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "node-fetch": "^3.3.2"
   }
 }

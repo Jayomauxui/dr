@@ -1,0 +1,199 @@
+LAPTOP BLOAT REPORT
+Generated: 2026-12-18 (Windows 11 Home, Lenovo, 15.7 GB RAM)
+Read-only analysis. Nothing was deleted, uninstalled or stopped.
+
+Sizes are true on-disk sizes in GB (1 GB = 1024^3 bytes), not Explorer's
+"size" figure, because one sparse file on this machine reports 512 GB while
+using 0.2 GB.
+
+
+==============================================================================
+SUMMARY
+==============================================================================
+
+  Drive C:  468.8 GB used of 474.7 GB.  Only 5.9 GB free (1.2%).
+
+  The disk is effectively full. Two folders hold 262 GB, 56% of everything
+  in use:
+
+    171.6 GB  an old PC backup sitting inside OneDrive
+     90.4 GB  Downloads (mostly phone videos and zips)
+
+  Dealing with those two would free more space than every other item in this
+  report combined. Uninstalling unused programs is worth about 15-20 GB.
+
+  Memory is not under the same pressure: 4.9 GB of 15.7 GB was free. The
+  largest consumer is Grok Bot at 2.2 GB across 13 processes.
+
+
+==============================================================================
+1. TOP 10 LARGEST FOLDERS ON C:
+==============================================================================
+
+Top-level folders only contain three that matter (C:\Users 346.3 GB,
+C:\Program Files (x86) 36.9 GB, C:\Windows 35.3 GB), so the list below goes
+one level deeper to show where the space actually is. No folder in this list
+is inside another one in the list.
+
+   #   On disk   Folder
+  --   -------   --------------------------------------------------------
+   1   171.6 GB  C:\Users\bradp\OneDrive\Documents\C INCOMING\PC_BACKUP_2THEWRLD
+                 392,205 files, last modified 2026-06-13. A backup of another
+                 PC, stored locally and synced through OneDrive.
+   2    90.4 GB  C:\Users\bradp\Downloads
+                 .MOV 42.8 GB (28 files), .mp4 30.5 GB (82 files),
+                 .zip 10.7 GB (57 files), .png 4.2 GB, installers 1.1 GB.
+                 Largest single file: IMG_2656.MOV, 9.6 GB.
+   3    35.6 GB  C:\Users\bradp\AppData
+                 CapCut 8.1, Hytale 7.1, Chrome profiles 5.9 (11 profiles),
+                 Microsoft 4.5, Store app data 3.4, Discord 1.5.
+   4    35.3 GB  C:\Windows
+                 Normal for Windows 11. WinSxS is 16.9 GB of it.
+   5    26.7 GB  C:\Program Files (x86)\Steam
+                 Half Sword 9.9, Deadzone Rogue 9.3, LORT 2.5.
+   6    15.4 GB  C:\Users\bradp\Documents\Codex
+   7    15.2 GB  C:\Program Files
+                 Google 6.4, Microsoft Office 5.2, Lenovo 1.4.
+   8     8.9 GB  C:\Users\bradp\pbg-onboarding
+   9     8.2 GB  C:\Users\bradp\.codex
+  10     5.5 GB  C:\Users\bradp\OneDrive\Desktop
+
+Also on the drive, outside any folder:
+        8.8 GB  pagefile.sys   (virtual memory, managed by Windows)
+        6.3 GB  hiberfil.sys   (hibernation and Fast Startup)
+       ~13 GB   not readable without administrator rights, most likely
+                System Restore points in System Volume Information.
+
+Not a problem, despite appearances:
+  C:\Users\bradp\AppData\Local\Google\Play Games\...\userdata.img shows as
+  512 GB in Explorer. It is a sparse emulator disk that uses 0.18 GB.
+  Recycle Bin, Temp folders and the Windows Update cache are all empty or
+  near empty (under 0.05 GB combined).
+
+
+==============================================================================
+2. TOP 10 MEMORY-HOGGING PROCESSES
+==============================================================================
+
+Snapshot taken 2026-12-18 about 01:45. 15.7 GB installed, 4.9 GB free.
+Processes are grouped by program, since several apps run as many processes.
+
+   #   Memory    Procs  Program
+  --   -------   -----  ---------------------------------------------------
+   1   2,153 MB    13   Grok Bot           starts at login
+   2   1,707 MB     1   Memory Compression Windows' compressed RAM store;
+                                           a symptom of pressure, not a cause
+   3   1,641 MB    94   svchost            Windows services (normal)
+   4   1,245 MB    10   claude             Claude desktop and Claude Code
+   5     420 MB     1   MsMpEng            Microsoft Defender antivirus
+   6     380 MB     6   msedgewebview2     embedded browser used by other apps
+   7     346 MB     4   codex              OpenAI Codex
+   8     320 MB     6   powershell         partly this analysis itself
+   9     268 MB     1   CamoStudio         844 MB committed; runs in the
+                                           background, never opened directly
+  10     225 MB    15   ChatGPT            1,492 MB committed
+
+Just outside the top 10: Chrome 186 MB (17 processes, 921 MB committed),
+Google Play Games service 100 MB, Intel DSAService 89 MB.
+
+Programs set to start at login: Grok Bot, Loom (hidden), Google Chrome,
+OneDrive, Send to OneNote. Loom has not been opened since July (section 3).
+
+
+==============================================================================
+3. UNUSED INSTALLED PROGRAMS
+==============================================================================
+
+"Last opened" comes from Windows' own launch history for this user account.
+It records launches from the Start menu, taskbar, desktop and Explorer. It
+does not see programs started by another program or from a command line, so
+treat "no record" as "probably unused", not proof.
+
+Developer tools (Git, Node.js, Python, FFmpeg, Poppler, GitHub CLI) are left
+out because they are used from the command line and never appear in that
+history. Drivers and runtimes (.NET, Visual C++, Intel graphics/Bluetooth,
+Dolby, Realtek) are left out because other software depends on them.
+
+A. Not opened in a long time, and safe to remove if no longer wanted
+
+   Last opened   Size      Program
+   -----------   -------   ------------------------------------------------
+   2025-10-30    77 MB     WebAdvisor by McAfee (preinstalled trialware)
+   2026-02-10    7.1 GB    Hytale Launcher (25 MB) plus its game data in
+                           AppData\Roaming\Hytale
+   2026-02-25    35 MB     Intel Driver & Support Assistant; its service
+                           still runs in the background (89 MB RAM)
+   2026-07-28    881 MB    Loom, plus 0.3 GB updater cache. Still launches
+                           hidden at every login.
+   2026-10-04    --        Microsoft Copilot
+   2026-10-05    --        Outlook (new)
+   2026-10-30    174 MB    NinjaTrader 8
+   no record     3.0 GB    Google Play Games; its service runs in the
+                           background (100 MB RAM)
+   no record     --        Player Location Check (GeoComply), installed by a
+                           DraftKings download
+   no record     0.4 GB    Roblox (C:\XboxGames)
+
+B. Lenovo preinstalled software with no sign of use
+
+   no record     707 MB    Lenovo Smart Meeting
+   no record     593 MB    Lenovo Virtual Camera Components (goes with Smart
+                           Meeting)
+   no record     353 MB    Lenovo Speech
+   no record     214 MB    Lenovo Now
+   Keep Lenovo Vantage (opened 2026-12-17): it delivers firmware and driver
+   updates.
+
+C. Steam games: check before removing
+
+   Steam itself was last opened from its shortcut on 2026-02-25, and a Steam
+   game was last launched on 2026-10-28.
+     Deadzone Rogue   9.3 GB   files last changed 2026-10-28
+     LORT             2.5 GB   files last changed 2026-08-26
+     Half Sword       9.9 GB   files last changed 2026-12-15
+   Uninstalling a Steam game keeps the purchase; it can be downloaded again.
+
+D. Built-in Windows apps with no launch record or not opened in months
+
+   Clipchamp, Microsoft News, Weather, Journal, To Do, Whiteboard, Power
+   Automate Desktop, Microsoft Teams, Dev Home, Feedback Hub, Family, Quick
+   Assist, Sticky Notes, Sound Recorder, Clock, Phone Link, Solitaire
+   Collection (2026-08-22), Xbox Game Bar (2026-08-22), Camera (2025-10-30).
+   These are small. Removing them tidies the Start menu but frees little
+   space.
+
+E. In use: keep
+
+   Chrome, Discord, Claude, Grok Bot, Codex/ChatGPT, Snipping Tool, Edge,
+   Lenovo Vantage (all opened in the last week); Ledger Wallet (2026-12-07);
+   CapCut (2026-12-06); Media Player (2026-12-04); OneNote (2026-11-22);
+   Excel and Word (October); Camo Studio (running now).
+
+
+==============================================================================
+4. RECOMMENDED ORDER OF CLEANUP
+==============================================================================
+
+   Est. freed   Action
+   ----------   ----------------------------------------------------------
+   up to 172 GB PC_BACKUP_2THEWRLD. If it is still needed, right-click it in
+                Explorer and choose "Free up space": the files stay in
+                OneDrive online and leave this disk. Confirm it has finished
+                syncing first (green tick or cloud icon). If it is no longer
+                needed, delete it.
+   up to 85 GB  Downloads. Move the .MOV and .mp4 files to an external drive
+                or cloud storage. Delete the 57 zips that have already been
+                extracted and the 18 installers.
+   ~8 GB        CapCut cache and drafts (clear from CapCut's settings).
+   ~7 GB        Hytale, if no longer played.
+   ~6 GB        Hibernation file, if hibernate and Fast Startup are not
+                used: "powercfg /hibernate off" from an admin prompt.
+   ~5 GB        Sections 3A and 3B: Google Play Games, the four Lenovo
+                apps, Loom, NinjaTrader, McAfee WebAdvisor.
+   up to 22 GB  Steam games no longer played.
+   up to 13 GB  Old System Restore points, via Disk Cleanup run as
+                administrator ("Clean up system files").
+
+   For memory: turn off "start at login" for Loom, and for Grok Bot if it
+   does not need to be running all day. Uninstalling Google Play Games and
+   Intel Driver & Support Assistant removes two background services.
